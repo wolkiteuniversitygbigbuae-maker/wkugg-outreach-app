@@ -16,8 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip APK Project
-        run: unzip -o "WKU-GG-Outreach-APK-Project (1).zip" -d build_src
+      - run: unzip -o "WKU-GG-Outreach-APK-V2.1.zip" -d build_src
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
