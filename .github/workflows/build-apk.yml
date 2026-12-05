@@ -15,8 +15,17 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - run: unzip -o "WKU-GG-Outreach-APK-V2.1.zip" -d build_src
+      - name: Unzip Latest APK Project
+        run: |
+          ZIP_FILE=$(for f in *.zip; do
+            [ -f "$f" ] && echo "$(git log -1 --format=%ct -- "$f") $f"
+          done | sort -rn | head -n 1 | cut -d' ' -f2-)
+          echo "Building from: $ZIP_FILE"
+          rm -rf build_src
+          unzip -o "$ZIP_FILE" -d build_src
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -46,8 +55,8 @@ jobs:
       - name: Publish Direct Download Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0-latest
-          name: WKU Gibi Gubae Outreach App (APK)
-          body: "የወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ ቋሚ የቤተሰብ መጥሪያ V2.0 Android አፕ (.apk)"
+          tag_name: v2.1-latest
+          name: WKU Gibi Gubae Outreach App V2.1 (APK)
+          body: "የወልቂጤ ዩኒቨርሲቲ ግቢ ጉባኤ ቋሚ የቤተሰብ መጥሪያ V2.1 Android አፕ (.apk)"
           files: WKU-GG-Outreach.apk
           make_latest: true
